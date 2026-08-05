@@ -18,7 +18,7 @@
       display: flex; 
       flex-direction: column; 
       z-index: 1000; 
-      transition: margin-left 0.3s ease-in-out, transform 0.3s ease-in-out;
+      transition: transform 0.3s ease-in-out, margin-left 0.3s ease-in-out;
       position: relative;
     }
 
@@ -30,10 +30,10 @@
     #sidebar-toggle-btn {
       position: absolute;
       top: 14px;
-      right: -36px;
+      right: -38px;
       z-index: 1100;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       background: #1a73e8;
       color: white;
       border: 1px solid white;
@@ -45,7 +45,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 3px 2px 6px rgba(0,0,0,0.2);
+      box-shadow: 3px 2px 6px rgba(0,0,0,0.25);
       transition: background 0.2s;
     }
 
@@ -53,7 +53,7 @@
       background: #1557b0;
     }
     
-    .header { padding: 16px; background: #1a73e8; color: white; padding-right: 45px; }
+    .header { padding: 16px; background: #1a73e8; color: white; padding-right: 16px; }
     .header h1 { font-size: 1.15rem; margin-bottom: 4px; }
     .header p { font-size: 0.82rem; opacity: 0.9; }
     .filter-bar { padding: 10px 16px; background: #fff; border-bottom: 1px solid #dee2e6; display: flex; gap: 6px; }
@@ -76,22 +76,33 @@
     .popup-time { color: #1a73e8; font-weight: bold; font-size: 0.8rem; margin-bottom: 4px; }
     .popup-transit { font-size: 0.75rem; color: #d97706; font-weight: 600; margin-bottom: 6px; }
 
-    /* Customizing Leaflet Zoom Controls Position & Appearance */
+    /* Customizing Leaflet Zoom Controls Position */
     .leaflet-bottom.leaflet-right {
       margin-bottom: 15px;
       margin-right: 15px;
     }
 
-    /* Mobile Drawer Optimizations */
+    /* Mobile Responsive Optimizations */
     @media (max-width: 768px) {
       #sidebar {
         position: absolute;
         top: 0;
         left: 0;
-        width: 85%;
+        width: 82vw;
         min-width: 280px;
+        max-width: 340px;
         height: 100%;
         box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+        margin-left: 0 !important;
+        transform: translateX(0);
+      }
+
+      #sidebar.collapsed {
+        transform: translateX(-100%);
+      }
+
+      #sidebar-toggle-btn {
+        right: -38px;
       }
     }
   </style>
@@ -330,10 +341,8 @@
       }
     ];
 
-    // Initialize map with zoom Control disabled by default to re-add in bottom-right
     const map = L.map('map', { zoomControl: false }).setView([21.029456, 105.8482606], 13);
     
-    // Add zoom controls cleanly in bottom right
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
